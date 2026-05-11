@@ -13,12 +13,32 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->unsignedTinyInteger('role_id')->default(2)->index();
+            $table->string('status', 40)->default('active')->index();
+            $table->string('first_name', 80);
+            $table->string('last_name', 80);
+            $table->string('username', 50)->unique();
             $table->string('email')->unique();
+            $table->date('date_of_birth')->nullable()->index();
+            $table->string('gender', 30)->nullable();
+            $table->string('postcode', 20)->nullable()->index();
+            $table->string('country_code', 2)->nullable()->index();
+            $table->string('city', 120)->nullable()->index();
+            $table->string('intention', 80)->nullable()->index();
+            $table->json('hobbies')->nullable();
+            $table->json('interests')->nullable();
+            $table->text('bio')->nullable();
+            $table->string('profile_photo_url')->nullable();
+            $table->boolean('is_profile_completed')->default(false)->index();
+            $table->boolean('is_hidden')->default(false)->index();
+            $table->timestamp('last_active_at')->nullable()->index();
+            $table->timestamp('onboarded_at')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
+
+            $table->index(['role_id', 'status']);
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
