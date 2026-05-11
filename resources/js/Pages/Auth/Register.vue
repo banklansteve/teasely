@@ -100,8 +100,7 @@ const submit = () => {
         return;
     }
 
-    // Temporary endpoint while full onboarding backend is being implemented.
-    form.post('/onboarding/register', {
+    form.post(route('register'), {
         onFinish: () => form.reset('password', 'password_confirmation'),
     });
 };
@@ -207,7 +206,7 @@ const submit = () => {
                                     </div>
                                 </div>
                                 <Link
-                                    href="/auth/google"
+                                    :href="route('auth.google')"
                                     class="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                                 >
                                     <span class="text-base">G</span>

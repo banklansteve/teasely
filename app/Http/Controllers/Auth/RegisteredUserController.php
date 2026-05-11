@@ -32,21 +32,40 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name' => 'required|string|max:255',
+            'first_name' => 'required|string|max:80',
+            'last_name' => 'required|string|max:80',
+            'username' => 'required|string|max:50|alpha_dash|unique:'.User::class,
             'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
+            'date_of_birth' => 'required|date|before:today',
+            'postcode' => 'required|string|max:20',
+            'gender' => 'required|string|max:30',
+            'intention' => 'nullable|string|max:80',
+            'hobbies' => 'nullable|array',
+            'interests' => 'nullable|array',
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
         $user = User::create([
-            'name' => $request->name,
+            'first_name' => $request->string('first_name')->toString(),
+            'last_name' => $request->string('last_name')->toString(),
+            'username' => $request->string('username')->toString(),
             'email' => $request->email,
+            'date_of_birth' => $request->date('date_of_birth'),
+            'postcode' => $request->string('postcode')->toString(),
+            'gender' => $request->string('gender')->toString(),
+            'intention' => $request->string('intention')->toString() ?: null,
+            'hobbies' => $request->input('hobbies', []),
+            'interests' => $request->input('interests', []),
+            'status' => User::STATUS_PENDING_VERIFICATION,
             'password' => Hash::make($request->password),
         ]);
 
         event(new Registered($user));
 
+        $user->sendEmailVerificationNotification();
+
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        return redirect(route('verification.notice'));
     }
 }

@@ -44,8 +44,7 @@ const submit = () => {
         return;
     }
 
-    // Temporary endpoint until username auth route is wired.
-    form.post('/auth/login-username', {
+    form.post(route('login'), {
         onFinish: () => form.reset('password'),
     });
 };
@@ -150,7 +149,7 @@ const submit = () => {
                 </div>
 
                 <Link
-                    href="/auth/google"
+                    :href="route('auth.google')"
                     class="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                     <span class="text-base">G</span>

@@ -25,9 +25,24 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'role_id' => User::ROLE_USER,
+            'status' => User::STATUS_ACTIVE,
+            'first_name' => fake()->firstName(),
+            'last_name' => fake()->lastName(),
+            'username' => fake()->unique()->userName(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+            'date_of_birth' => fake()->dateTimeBetween('-45 years', '-21 years')->format('Y-m-d'),
+            'gender' => fake()->randomElement(['female', 'male', 'non-binary']),
+            'postcode' => fake()->postcode(),
+            'country_code' => 'GB',
+            'city' => fake()->city(),
+            'intention' => fake()->randomElement([
+                'Long-term partnership',
+                'Casual dating',
+                'Friendship first',
+                'Open to possibilities',
+            ]),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
