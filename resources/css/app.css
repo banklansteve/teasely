@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        background-color: #09090b;
+        color: #f4f4f5;
+    }
+
+    body {
+        background-color: #09090b;
+        color: #f4f4f5;
+        min-height: 100vh;
+    }
+}
+
+@layer components {
+    /* Soft warm feminine primary button */
+    .btn-gf {
+        @apply bg-[#ec4899] hover:bg-[#db2777] active:bg-[#be185d]
+               text-white font-medium px-6 py-3 rounded-2xl 
+               transition-all duration-300 shadow-lg shadow-[#ec4899]/20
+               hover:shadow-xl hover:shadow-[#ec4899]/30;
+    }
+
+    /* Secondary accent button */
+    .btn-gf-accent {
+        @apply bg-[#f472b6] hover:bg-[#ec4899] text-white font-medium 
+               px-6 py-3 rounded-2xl transition-all duration-300;
+    }
+
+    /* Chat message bubbles */
+    .chat-ai {
+        @apply bg-zinc-800 border-l-4 border-[#ec4899] text-zinc-100;
+    }
+
+    .chat-user {
+        @apply bg-[#ec4899] text-white;
+    }
+}
